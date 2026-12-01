@@ -14,6 +14,20 @@ Arquivos: o modelo de artigo fica em `blog-modelo/index.html` (fora de `publicar
 - [ ] Conferir se nenhum artigo já publicado responde à mesma pergunta (evitar canibalização).
 - [ ] Separar a **prova real**: foto, vídeo ou caso atendido pela BV.
 
+## 1.1 Revisão antes de publicar (todo artigo; regra do Antonio de 01/12/2026)
+
+Quando um artigo chegar (do Antonio, do Lucas ou de outra sessão do Claude), antes de subir:
+- [ ] **Conferir os fatos**: cada número, dica e citação contra a fonte (abrir o link). Corrigir o que estiver errado ou exagerado e tirar o que não der para provar. Fonte que não abre (404/410/bloqueio) sai ou é trocada.
+- [ ] **Conferir se as dicas são boas e seguras**: nada que machuque o leitor (mistura de produtos, água fervente em PVC, soda cáustica sem aviso) nem que estrague o encanamento.
+- [ ] **Completar o que for importante** e estiver faltando (segurança, limite de cada dica caseira, quando chamar profissional, FAQ, links internos), sem mudar o sentido do texto do autor.
+- [ ] Ao terminar, contar ao Antonio o que foi corrigido ou acrescentado, e por quê.
+
+## 1.2 Capa (og:image) de todo artigo
+
+- Com foto real boa e deitada do caso: usar a foto (regras de foto real valem: nada de "limpar" resultado).
+- Sem foto real: fazer uma **capa ilustrada bonita** (desenho, 1200×630, cores da logo: marinho `#071a33`, azul `#1f3fa6`, ouro `#f5c400`; WebP sem metadados), mostrada no topo do artigo.
+- Toda ilustração deixa claro que **é meramente ilustrativa**: legenda visível "Imagem meramente ilustrativa." e o `alt` também diz que é ilustração. Ilustração nunca é apresentada como foto de atendimento.
+
 ## 2. Estrutura obrigatória (nesta ordem)
 
 1. **Título (H1)** com a palavra-chave no começo, como a pessoa pesquisaria, e **"em Goiânia" logo depois dela** (ex.: "Vaso sanitário entupido em Goiânia: o que fazer passo a passo"; decisão do Antonio em 24/11/2026). O `<title>` também leva Goiânia e fica com até ~62 caracteres. "Em Goiânia" no título indica o assunto e a área atendida, não onde foi o caso: se o caso real for de outra cidade, o texto continua dizendo a cidade verdadeira.
