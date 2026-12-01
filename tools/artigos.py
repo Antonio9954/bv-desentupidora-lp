@@ -6,7 +6,8 @@ PUB = ["niveis-de-entupimento", "rede-pluvial-entupida", "vaso-sanitario-entupid
        "precisa-quebrar-piso-para-desentupir", "desentupir-pia-com-gordura", "raizes-na-rede-pluvial",
        "limpeza-caixa-de-gordura", "como-funciona-hidrojateamento", "cimento-no-encanamento",
        "pode-jogar-oleo-na-pia", "caixa-cega-esgoto", "desentupimento-hospitais-e-clinicas",
-       "gordura-endurecida-no-cano", "entupimento-recorrente", "como-desentupir-vaso-sanitario"]
+       "gordura-endurecida-no-cano", "entupimento-recorrente", "como-desentupir-vaso-sanitario",
+       "desentupir-ralo-com-cabelo"]
 DATAS = {"niveis-de-entupimento": "2026-10-26", "rede-pluvial-entupida": "2026-10-26",
          "vaso-sanitario-entupido": "2026-10-27", "historia-bv-desentupidora": "2026-11-02",
          "precisa-quebrar-piso-para-desentupir": "2026-11-02", "desentupir-pia-com-gordura": "2026-11-02",
@@ -16,7 +17,8 @@ DATAS = {"niveis-de-entupimento": "2026-10-26", "rede-pluvial-entupida": "2026-1
          "caixa-cega-esgoto": "2026-11-14", "desentupimento-hospitais-e-clinicas": "2026-11-19",
          "gordura-endurecida-no-cano": "2026-11-24",
          "entupimento-recorrente": "2026-11-24",
-         "como-desentupir-vaso-sanitario": "2026-11-25"}
+         "como-desentupir-vaso-sanitario": "2026-11-25",
+         "desentupir-ralo-com-cabelo": "2026-12-01"}
 FILA = []
 # Artigos escritos à mão (não gerados aqui): entram no índice, llms.txt e sitemap, mas não no "Leia também".
 EXTRAS = ["historia-bv-desentupidora"]
@@ -71,6 +73,9 @@ LISTA = {
     "como-desentupir-vaso-sanitario": ("Como desentupir vaso sanitário em Goiânia: o que funciona, o que estraga o vaso e quando o problema é a rede",
                                        "Métodos caseiros comparados, riscos da soda cáustica, verdades e mitos, vaso chumbado no chão e mictório de comércio.",
                                        "primeiro teste (se a água volta pelo ralo do banheiro, o entupimento é na rede), métodos caseiros que funcionam (ventosa de vaso, detergente com água quente, filme plástico) e os que não funcionam (bicarbonato com vinagre, arame), riscos da soda cáustica no vaso (queimadura e calor que pode rachar a porcelana), verdades e mitos, vaso chumbado com cimento (o manual da Deca proíbe; algumas empresas podem cobrar a mais) e por que mictório de comércio entope com chiclete e papel."),
+    "desentupir-ralo-com-cabelo": ("Como desentupir ralo do banheiro com cabelo em Goiânia: o que funciona e como evitar",
+                                   "Como tirar o cabelo sem produto químico, ferramentas baratas, melhor tipo de ralo e hábitos no banho.",
+                                   "como tirar cabelo do ralo do banheiro sem produto químico (passo a passo e limpeza da caixa sifonada), ferramentas domésticas (fita serrilhada, haste com garra, mola), por que desentupidor químico e bicarbonato com vinagre não resolvem, cabelo preso como causa de mau cheiro, uso seguro de água sanitária (1 tampinha em 200 ml de água fria, sem misturar), tipos de ralo e protetor de ralo, hábitos no banho e limpeza completa a cada 3 meses em casas com várias pessoas de cabelo comprido."),
 }
 
 LI = "https://www.linkedin.com/pulse/"
@@ -1820,7 +1825,162 @@ DESENTUPIR_VASO = dict(
 )
 
 
-for a in (REDE, VASO, PISO, PIA, CAIXA, HIDRO, OLEO, RAIZES, CIMENTO, CAIXA_CEGA, HOSPITAL, GORDURA_PEDRA, RECORRENTE, DESENTUPIR_VASO):
+RALO_CABELO = dict(
+    slug="desentupir-ralo-com-cabelo",
+    title="Como desentupir ralo do banheiro com cabelo em Goiânia",
+    h1="Como desentupir ralo do banheiro com cabelo em Goiânia: o que funciona e como evitar",
+    desc="Como tirar cabelo do ralo sem estragar o cano: ferramentas baratas, melhor tipo de ralo, hábitos no banho e o jeito seguro de usar água sanitária.",
+    migalha="Ralo do banheiro com cabelo",
+    keywords="como desentupir ralo do banheiro com cabelo, cabelo no ralo, ralo do box entupido, tirar cabelo do ralo, protetor de ralo, melhor ralo para banheiro, mau cheiro no ralo, água sanitária no ralo",
+    sobre=["Ralo de banheiro", "Caixa sifonada", "Cabelo", "Água sanitária", "Desentupimento"],
+    imagem="https://bvdesentupidora.com.br/blog/img/capa-blog-bv-desentupidora-goiania.webp",
+    videos=[],
+    resumo="Cabelo no ralo se resolve tirando com a mão ou com uma ferramenta simples, não com produto químico: misturado com sabonete e condicionador, o cabelo vira um bolo que o líquido não atravessa. O caminho é tirar a grelha, puxar os fios com uma haste de garras ou uma fita serrilhada, limpar a caixa sifonada e, para desinfetar, usar água sanitária diluída em água fria. Para não voltar: uma grelha que segure os fios, protetor de ralo, recolher o cabelo depois de cada banho e uma limpeza completa a cada 3 meses em casas com várias pessoas de cabelo comprido.",
+    corpo='''    <p>Ralo do box lento, água empoçando nos pés durante o banho e um cheiro estranho que não sai nem depois da faxina: na maioria das casas, o motivo é o mesmo, cabelo preso no ralo. É um dos entupimentos que o morador mais consegue resolver sozinho, desde que use o método certo. Aqui junto o que fazemos no dia a dia, as dicas caseiras mais repetidas na internet (com o limite de cada uma) e os cuidados com produtos de limpeza.</p>
+
+    <h2>Resumo: sinal, causa provável e o que fazer</h2>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>O que você nota</th><th>Causa mais comum</th><th>O que fazer</th></tr></thead>
+        <tbody>
+          <tr><td>Água empoçando no box durante o banho</td><td>Fios presos na grelha e no começo da caixa sifonada</td><td>Tirar a grelha e retirar o cabelo à mão ou com haste de garras</td></tr>
+          <tr><td>Cheiro ruim mesmo com o banheiro limpo</td><td>Cabelo e sabão se decompondo dentro da caixa sifonada</td><td>Limpar a caixa por dentro e depois desinfetar com água sanitária diluída em água fria</td></tr>
+          <tr><td>Ralo volta a ficar lento poucas semanas depois</td><td>Grelha com furos grandes ou sem coletor</td><td>Trocar a grelha ou usar protetor de ralo</td></tr>
+          <tr><td>Água não desce nada, mesmo depois da limpeza</td><td>Obstrução mais funda, no cano depois da caixa</td><td>Parar e chamar um profissional</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Por que o cabelo entope tanto o ralo do banheiro?</h2>
+    <p>Perder cabelo todo dia é normal. A Academia Americana de Dermatologia fala em 50 a 100 fios por dia, e a Sociedade Brasileira de Dermatologia cita uma média entre 100 e 200 fios, com variação de pessoa para pessoa. Boa parte desses fios se solta justamente na hora de lavar e escorre para o ralo.</p>
+    <p>Sozinho, o fio até passaria. O problema é o que vem junto: sabonete, shampoo e condicionador deixam uma película grudenta nas paredes do cano. O cabelo enrosca nessa película, o próximo fio enrosca no primeiro, e com o tempo se forma um bloco compacto que a água sozinha não leva embora.</p>
+    <p>Numa casa com várias mulheres ou pessoas de cabelo comprido, a conta sobe rápido. Mesmo que só uma parte da queda diária caia no box, em três meses são milhares de fios passando pelo mesmo ralo.</p>
+
+    <h2>Como tirar o cabelo do ralo passo a passo?</h2>
+    <ol>
+      <li><strong>Calce luvas.</strong> O que fica dentro do ralo tem bactéria e sabão velho.</li>
+      <li><strong>Tire a grelha.</strong> A maioria sai por encaixe; algumas têm parafuso ou um pino que gira (grelha abre e fecha).</li>
+      <li><strong>Retire o que estiver visível</strong> com a mão ou com papel.</li>
+      <li><strong>Vá mais fundo com a ferramenta</strong> (haste de garras, fita serrilhada ou arame com ponta de gancho). Desça devagar, gire e puxe para cima. Repita até sair limpo.</li>
+      <li><strong>Limpe a caixa sifonada.</strong> Se o seu banheiro tem caixa sifonada, tire o copinho do sifão (quando ele for removível) e raspe o lodo das paredes. É ali que mora o cheiro.</li>
+      <li><strong>Recoloque tudo no lugar</strong>, principalmente o copinho do sifão. Sem ele, a caixa perde a barreira de água e o cheiro de esgoto sobe.</li>
+      <li><strong>Enxágue com água corrente</strong> e veja se a água desce normal.</li>
+      <li><strong>Desinfete</strong> com água sanitária diluída em água fria (explico abaixo como fazer com segurança).</li>
+    </ol>
+    <p>Em geral, cabelo preso na grelha e na caixa sifonada se resolve assim. Se a água continua parada depois de tudo isso, a obstrução está mais para frente na tubulação, e aí não adianta insistir com ferramenta caseira.</p>
+
+    <h2>Quais ferramentas domésticas tiram cabelo do ralo com facilidade?</h2>
+    <p>Não precisa de máquina para cabelo de ralo de box. As ferramentas abaixo custam pouco e são vendidas em lojas de material de construção e grandes sites:</p>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Ferramenta</th><th>Como funciona</th><th>Melhor para</th><th>Limite</th></tr></thead>
+        <tbody>
+          <tr><td>Fita plástica serrilhada (tipo Zip-It)</td><td>Tira de plástico com farpas nas laterais: você empurra até o fundo e, ao puxar, as farpas agarram o cabelo</td><td>Cabelo preso logo abaixo da grelha; é a dica mais repetida em sites e fóruns de reparo em inglês</td><td>Curta (cerca de 60 cm); não alcança o cano depois da caixa</td></tr>
+          <tr><td>Haste flexível com garra</td><td>Cabo flexível com uma garra na ponta que abre e fecha por um botão</td><td>Tufos que você enxerga mas não alcança; também pega brinco, tampinha e anel</td><td>A maioria tem 60 a 90 cm</td></tr>
+          <tr><td>Mola com manivela</td><td>Mola de aço que você gira para dentro do cano</td><td>Cabelo um pouco mais fundo e entupimento moderado</td><td>Girar com força em cano fino ou mal encaixado pode soltar uma emenda</td></tr>
+          <tr><td>Arame com gancho ou tira de garrafa PET com dentes</td><td>Versão caseira da fita serrilhada</td><td>Emergência, quando não há ferramenta em casa</td><td>Arame pode riscar peças de PVC; vá com calma</td></tr>
+          <tr><td>Desentupidor de borracha (ventosa)</td><td>Pressão e sucção</td><td>Soltar o resto depois que a maior parte do cabelo saiu</td><td>Sozinho, raramente resolve bolo de cabelo; na caixa sifonada a pressão se perde pelas outras entradas</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Produto químico resolve cabelo no ralo?</h2>
+    <p>Na maioria das vezes, não. Cabelo é feito de queratina, uma proteína muito resistente. Os desentupidores à base de soda cáustica ou de ácido conseguem atacar essa proteína na teoria, mas um bolo compacto de cabelo e sabão costuma resistir, e o produto fica parado no cano. Encanadores de vários países desaconselham esses produtos por isso: o resultado é incerto, o líquido corrosivo fica na tubulação e pode respingar em quem está limpando.</p>
+    <p>Bicarbonato com vinagre também não dissolve cabelo. A espuma é uma neutralização que gera água, sal e gás carbônico; pode ajudar na manutenção, mas não substitui a retirada física da sujeira.</p>
+    <p><strong>Por isso, a recomendação aqui é sempre a limpeza manual.</strong> Produto, quando usado, é só para desinfetar e tirar o cheiro depois que o cabelo saiu. Sobre o que nunca usar para desentupir, veja também <a href="../pode-jogar-oleo-na-pia/">pode jogar óleo na pia? E o que não usar para desentupir</a>.</p>
+
+    <h2>Cheiro ruim no banheiro pode ser cabelo no ralo?</h2>
+    <p>Pode, e é muito comum. Cabelo, sabão e resíduos presos dentro da caixa sifonada se decompõem e soltam cheiro, mesmo com o piso e o vaso limpos. Se o seu banheiro está cheirando mal, há uma boa chance de o ralo ter cabelo preso por dentro, e o produto de limpeza normalmente não tira esse cabelo: o certo é a limpeza manual.</p>
+    <p>Outra causa que vale conferir é o <strong>fecho hídrico</strong>: a camada de água que fica dentro da caixa sifonada e impede que o gás do esgoto suba. Caixas fabricadas conforme a NBR 8160 têm fecho hídrico de 50 mm. Em ralo pouco usado essa água evapora; em ralo cheio de cabelo, a sujeira atrapalha a barreira. Dois testes simples:</p>
+    <ul>
+      <li><strong>Jogue um balde de água no ralo.</strong> Se o cheiro sumir, o problema era só o sifão seco.</li>
+      <li><strong>Se o cheiro voltar ou continuar,</strong> abra a grelha e limpe a caixa sifonada por dentro.</li>
+    </ul>
+    <p>Se mesmo com a caixa limpa e com água o cheiro persistir, o problema pode ser de instalação (falta de ventilação da rede, vedação ressecada) e precisa de avaliação.</p>
+
+    <h2>Como usar água sanitária no ralo sem se intoxicar?</h2>
+    <p>Depois de tirar o cabelo, uma dica que usamos muito: antes de passar desinfetante, dilua água sanitária em um pouco de água e jogue direto no ralo. A medida que indicamos é cerca de <strong>uma tampinha de água sanitária em 200 ml de água</strong>.</p>
+    <div class="caso">
+      <p><span class="rotulo">Atenção:</span> use sempre <strong>água fria</strong>. O Ministério da Saúde alertou que misturar água sanitária com água quente ou com outros produtos de limpeza pode liberar vapores tóxicos. Esses gases irritam o nariz, os olhos, a garganta e podem chegar aos pulmões. Em banheiro pequeno e fechado, o risco é maior.</p>
+    </div>
+    <ul class="nao">
+      <li><strong>Só água fria</strong> na diluição. Nada de água quente ou fervendo.</li>
+      <li><strong>Banheiro ventilado:</strong> janela e porta abertas, exaustor ligado.</li>
+      <li><strong>Não misture com nenhum outro produto.</strong> Com vinagre ou produtos ácidos, a reação libera gás cloro; com desinfetante que contém amônia, forma cloramina, também irritante.</li>
+      <li><strong>Um produto de cada vez.</strong> Se quiser passar desinfetante perfumado depois, jogue antes bastante água limpa no ralo para levar a água sanitária embora e espere alguns minutos.</li>
+      <li><strong>Use luvas</strong> e mantenha crianças e animais fora do banheiro durante a limpeza.</li>
+    </ul>
+    <p>Se alguém sentir tosse forte, falta de ar ou ardência nos olhos depois de uma mistura, saia do ambiente, vá para o ar livre e procure atendimento. O Disque-Intoxicação da Anvisa é 0800-722-6001.</p>
+
+    <h2>A tampa do ralo faz diferença?</h2>
+    <p>Faz muita diferença, e é o ponto que mais vemos ser ignorado. A grelha é a primeira barreira contra o cabelo. Grelha com furos grandes, quebrada ou que nem sai do lugar deixa os fios descerem direto para a caixa sifonada, onde ninguém vê e ninguém limpa.</p>
+    <p>Olhe a sua e responda: ela <strong>segura os fios</strong> na superfície? Ela <strong>sai com facilidade</strong> para você limpar? Se a resposta for "não" para qualquer uma das duas, vale trocar. É uma peça barata perto do custo de um entupimento.</p>
+
+    <h2>Qual o melhor tipo de ralo para quem tem cabelo comprido em casa?</h2>
+    <p>Não existe um ralo perfeito para todo banheiro: depende do espaço do box, do caimento do piso e da altura disponível para a tubulação. Pensando só em cabelo, o que importa é <strong>grelha que segura os fios, tampa fácil de tirar e coletor removível por baixo</strong>, de preferência sobre caixa sifonada para barrar o cheiro.</p>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Tipo de ralo</th><th>Ponto forte</th><th>Cuidado com cabelo</th></tr></thead>
+        <tbody>
+          <tr><td>Grelha comum, quadrada ou redonda (sobre caixa sifonada)</td><td>Barata, fácil de achar e de trocar</td><td>Prefira furos pequenos e cesto coletor; furos grandes deixam passar quase tudo</td></tr>
+          <tr><td>Grelha abre e fecha</td><td>Fecha para barrar inseto e cheiro</td><td>Deixe aberta no banho e limpe a parte que gira, onde o cabelo enrola</td></tr>
+          <tr><td>Ralo "click" (tampa abre com o pé)</td><td>Bonito, veda o cheiro</td><td>O cabelo se acumula no mecanismo; precisa de limpeza frequente para não travar</td></tr>
+          <tr><td>Ralo linear com grelha e coletor</td><td>Escoa bem chuveiros de vazão alta; a grelha sai para limpar</td><td>O cabelo se deposita no fundo da calha: filtro sobre a grelha e limpeza da calha a cada dois meses</td></tr>
+          <tr><td>Ralo oculto (invisível)</td><td>Visual limpo, quase não aparece no piso</td><td>Instalação mais cara e limpeza mais trabalhosa em caso de entupimento; confira se a tampa sai sem ferramenta</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Acessório que ajuda em qualquer ralo:</strong> o protetor de ralo (cone ou tela de silicone ou inox que fica em cima ou dentro da grelha). Ele segura os fios antes de entrarem no cano. A regra é esvaziar depois de cada banho: protetor cheio de cabelo vira, ele mesmo, um entupimento.</p>
+
+    <h2>Que hábitos no banho evitam cabelo no ralo?</h2>
+    <ul>
+      <li><strong>Escove ou penteie antes de entrar no banho.</strong> Os fios que já estão soltos saem na escova, e não no ralo. Funciona bem para cabelo liso.</li>
+      <li><strong>Cabelo cacheado ou crespo:</strong> pentear seco pode causar frizz e quebra. Nesse caso, desembarace no banho, com condicionador, e junte os fios que saírem no pente ou na mão, colocando-os na parede do box em vez de deixá-los escorrer. Ao terminar, jogue tudo no lixo.</li>
+      <li><strong>Recolha os fios da grelha logo depois do banho.</strong> Leva segundos e evita que eles se acumulem por dias junto com sabão.</li>
+      <li><strong>Use protetor de ralo</strong> e esvazie a cada banho.</li>
+      <li><strong>Truque caseiro da tampinha:</strong> uma tampinha de garrafa sobre a grelha (sem tampar a passagem da água e sem risco de cair no cano) faz os fios enroscarem nela, e você recolhe tudo no fim. Só funciona se a limpeza for feita a cada banho.</li>
+      <li><strong>Exagere menos no condicionador e no óleo capilar</strong> que escorrem para o ralo: essa película é a "cola" do cabelo.</li>
+      <li><strong>Escove o cabelo fora do box</strong>, e não em cima do ralo.</li>
+    </ul>
+
+    <h2>De quanto em quanto tempo limpar o ralo do banheiro?</h2>
+    <p>Recolher os fios da superfície é <strong>todo banho</strong>. Já a limpeza completa, com a grelha fora e a caixa sifonada limpa por dentro, depende de quem usa o banheiro.</p>
+    <p>Em casas onde moram várias mulheres ou pessoas de cabelo comprido, é normal cair bastante cabelo na tubulação. Nós, da BV Desentupidora, indicamos fazer essa limpeza completa <strong>a cada 3 meses</strong>, encurtando o intervalo conforme o número de pessoas e o comprimento do cabelo. O sinal de que passou da hora é a água começar a empoçar no box durante o banho.</p>
+
+    <h2>O que não fazer com ralo entupido de cabelo</h2>
+    <ul class="nao">
+      <li>Despejar água fervendo no ralo: não dissolve cabelo e pode deformar conexões de PVC.</li>
+      <li>Misturar água sanitária com água quente, vinagre, desinfetante ou qualquer outro produto.</li>
+      <li>Jogar vários desentupidores químicos um atrás do outro: produtos diferentes podem reagir entre si.</li>
+      <li>Forçar arame ou mola com violência em cano fino: pode furar ou desencaixar a tubulação embaixo do piso.</li>
+      <li>Esquecer de recolocar o copinho da caixa sifonada depois da limpeza.</li>
+      <li>Deixar o protetor de ralo acumular cabelo por dias.</li>
+    </ul>
+
+    <h2>Quando chamar um profissional?</h2>
+    <ul>
+      <li>A água continua parada mesmo depois de tirar a grelha e limpar a caixa sifonada.</li>
+      <li>O ralo do box entope junto com a pia ou outro ralo do banheiro (sinal de obstrução mais à frente, no trecho que os dois compartilham).</li>
+      <li>A água volta por outro ralo quando você dá a descarga.</li>
+      <li>O cheiro de esgoto continua com a caixa limpa e com água.</li>
+      <li>O ralo entope de novo poucas semanas depois de limpo: veja <a href="../entupimento-recorrente/">entupimento recorrente: como saber a causa</a>.</li>
+    </ul>
+    <p>Para entender a gravidade do seu caso, veja <a href="../niveis-de-entupimento/">os 4 níveis de entupimento</a>.</p>''',
+    faq=[
+        ("Soda cáustica ou desentupidor químico tira cabelo do ralo?", "Às vezes amolecem fios soltos perto da boca do ralo, mas um bolo compacto de cabelo e sabão costuma resistir. O produto fica parado no cano, é corrosivo e pode respingar na pele e nos olhos. A retirada manual resolve mais e com menos risco."),
+        ("De quanto em quanto tempo devo limpar o ralo do banheiro?", "Recolha os fios da grelha depois de cada banho. A limpeza completa da caixa sifonada deve ser feita a cada 3 meses em casas com várias pessoas de cabelo comprido, ou antes se a água começar a empoçar."),
+        ("Bicarbonato com vinagre desentope ralo com cabelo?", "Não. A mistura faz espuma, mas é uma neutralização que gera água, sal e gás carbônico, sem força para desfazer o cabelo. Serve só como manutenção. E nunca misture vinagre com água sanitária: a reação libera gás cloro."),
+        ("Posso jogar água quente com água sanitária no ralo?", "Não. O Ministério da Saúde alerta que água sanitária com água quente ou com outros produtos libera vapores tóxicos. Dilua sempre em água fria, com o banheiro ventilado, e não misture com nenhum outro produto."),
+        ("Qual o melhor ralo para banheiro de quem tem cabelo comprido?", "Um ralo com grelha fácil de remover e cesto ou tela coletora por baixo, instalado sobre caixa sifonada. Ralos lineares com coletor removível funcionam bem; ralos ocultos são bonitos, mas confira antes se a tampa sai sem ferramenta."),
+    ],
+    fontes=["ms_agua_sanitaria", "tuasaude_cloro", "gazeta_misturas", "anvisa", "canaltech_queda", "opcao_sbd", "wiki_quimico", "toms_quimico", "maldita",
+            "mrrooter_cabelo", "hunker_zipit", "guia_garra", "cb_bicarbonato", "monitor_fecho", "aec_fecho", "nbr8160", "decorfacil_linear", "uai_linear",
+            "tudogostoso_tampa", "metropoles_pentear", "mrrooter_escova", "campo"],
+    leia=["niveis-de-entupimento", "entupimento-recorrente", "como-desentupir-vaso-sanitario"],
+)
+
+
+for a in (REDE, VASO, PISO, PIA, CAIXA, HIDRO, OLEO, RAIZES, CIMENTO, CAIXA_CEGA, HOSPITAL, GORDURA_PEDRA, RECORRENTE, DESENTUPIR_VASO, RALO_CABELO):
     gerar(a)
 
 atualizar_listas()
